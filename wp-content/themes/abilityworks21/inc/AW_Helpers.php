@@ -10,8 +10,9 @@ class AW_Helpers
 
       $name = get_sub_field('name');
       $url = get_sub_field('url');
+      $label = ucwords( str_replace( [ '-', '_' ], ' ', (string) $name ) );
 
-      $html .= '<a target="_blank" href="' . $url . '" class="icon-' . $name . '"></a>';
+      $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $url ) . '" class="icon-' . esc_attr( $name ) . '" aria-label="' . esc_attr( $label ) . ' (opens in a new tab)"></a>';
     }
 
     if ( $echo ) {

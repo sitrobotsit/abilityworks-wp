@@ -107,8 +107,8 @@ if ( $posts_per_page < 0 ) $posts_per_page = 8;
               <input type="text" name="kw" id="kw" placeholder="What are you searching for?"
                 value="<?php echo isset($_GET['kw']) ? trim($_GET['kw']) : ''; ?>">
               <button type="button" class="icon-close kw-close"></button>
-              <button type="submit" class="icon-search kw-submit"></button>
-              <button type="button" class="icon-search kw-toggler"></button>
+              <button type="submit" class="icon-search kw-submit" aria-label="Submit search"></button>
+              <button type="button" class="icon-search kw-toggler" aria-label="Open search"></button>
             </div>
           </div>
 

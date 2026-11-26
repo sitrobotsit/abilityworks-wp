@@ -52,7 +52,7 @@ if ( ! $query->have_posts() ) {
       <form class="sform" method="get" action="<?php the_field('ca_newsroom_search_results_url', 'option'); ?>">
         <input type="hidden" name="tagid" value="<?php echo $tagId; ?>">
         <input type="text" name="kw" placeholder="WHAT ARE YOU LOOKING FOR?" class="form-control">
-        <button type="submit" class="icon-search"></button>
+        <button type="submit" class="icon-search" aria-label="Submit search"></button>
       </form>
       <button type="button" class="btn-search icon-search-circle-2" aria-label="Search"></button>
     </div>

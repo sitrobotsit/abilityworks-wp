@@ -23,10 +23,10 @@ $contact_page_url = get_field('ca_contact_page_url', 'option');
   <div class="inn">
     <a href="<?php echo home_url('');?>" class="logo">
       <?php if ( $logo = get_field( 'ca_logo', 'option' ) ) : ?>
-        <img src="<?php echo $logo['url']; ?>" alt="<?php echo $logo['alt']; ?>" class="img-fluid logo-dark">
+        <img src="<?php echo esc_url( $logo['url'] ); ?>" alt="<?php echo esc_attr( $logo['alt'] ?: 'Ability Works' ); ?>" class="img-fluid logo-dark">
       <?php endif; ?>
       <?php if ( $logo_light = get_field( 'ca_logo_light', 'option' ) ) : ?>
-        <img src="<?php echo $logo_light['url']; ?>" alt="<?php echo $logo_light['alt']; ?>" class="img-fluid logo-light">
+        <img src="<?php echo esc_url( $logo_light['url'] ); ?>" alt="<?php echo esc_attr( $logo_light['alt'] ?: 'Ability Works' ); ?>" class="img-fluid logo-light">
       <?php endif; ?>
     </a>
 
@@ -34,16 +34,17 @@ $contact_page_url = get_field('ca_contact_page_url', 'option');
       <form role="search" method="get" action="<?php echo home_url('/'); ?>">
         <input type="search" class="form-control" name="s" id="input-search"
           placeholder="What are you searching for?"
-          value="<?php echo get_search_query(); ?>">
-        <button type="submit" class="icon-search"></button>
+          value="<?php echo get_search_query(); ?>"
+          aria-label="Search">
+        <button type="submit" class="icon-search" aria-label="Submit search"></button>
       </form>
     </div>
 
     <div class="mob-items">
-      <a href="javascript:;" class="icon-search toggle-search"></a>
-      <a href="javascript:;" class="menubar" id="menuToggle"><span></span></a>
+      <a href="javascript:;" class="icon-search toggle-search" aria-label="Open search"></a>
+      <a href="javascript:;" class="menubar" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mob-nav"><span></span></a>
       <?php if ( $contact_phone ) : ?>
-        <a href="tel:<?php echo $contact_phone; ?>" class="icon-phone"></a>
+        <a href="tel:<?php echo esc_attr( $contact_phone ); ?>" class="icon-phone" aria-label="Call <?php echo esc_attr( $contact_phone ); ?>"></a>
       <?php endif; ?>
     </div>
 
@@ -63,17 +64,17 @@ $contact_page_url = get_field('ca_contact_page_url', 'option');
           'after'           => '',
           'link_before'     => '',
           'link_after'      => '',
-          'items_wrap'      => '<ul class="menu" role="menu">%3$s</ul>',
+          'items_wrap'      => '<ul class="menu">%3$s</ul>',
         ));
       ?>
 
-      <ul class="btns" role="menu">
-        <li><a href="javascript:;" class="icon-search-circle toggle-search"></a></li>
+      <ul class="btns">
+        <li><a href="javascript:;" class="icon-search-circle toggle-search" aria-label="Open search"></a></li>
         <?php if ( $contact_page_url ) : ?>
-          <li><a href="<?php echo $contact_page_url; ?>" class="btn btn-outline-dark">CONTACT</a></li>
+          <li><a href="<?php echo esc_url( $contact_page_url ); ?>" class="btn btn-outline-dark">CONTACT</a></li>
         <?php endif; ?>
         <?php if ( $contact_phone ) : ?>
-          <li><a href="tel:<?php echo $contact_phone; ?>" class="btn btn-outline-dark"><?php echo $contact_phone; ?></a></li>
+          <li><a href="tel:<?php echo esc_attr( $contact_phone ); ?>" class="btn btn-outline-dark"><?php echo esc_html( $contact_phone ); ?></a></li>
         <?php endif; ?>
       </ul>
     </div>
@@ -99,12 +100,12 @@ $contact_page_url = get_field('ca_contact_page_url', 'option');
           'after'           => '',
           'link_before'     => '',
           'link_after'      => '',
-          'items_wrap'      => '<ul class="menu" role="menu">%3$s</ul>',
+          'items_wrap'      => '<ul class="menu">%3$s</ul>',
         ));
       ?>
       <ul class="btns">
         <?php if ( $contact_page_url ) : ?>
-          <li><a href="<?php echo $contact_page_url; ?>" class="btn btn-outline-dark">CONTACT</a></li>
+          <li><a href="<?php echo esc_url( $contact_page_url ); ?>" class="btn btn-outline-dark">CONTACT</a></li>
         <?php endif; ?>
       </ul>
 

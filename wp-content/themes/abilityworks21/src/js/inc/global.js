@@ -16,7 +16,12 @@ jQuery($ => {
 
   $body.on('click', '#menuToggle', e => {
     $body.toggleClass('nav-open')
-    if ( !$body.hasClass('nav-open') ) {
+    const navOpen = $body.hasClass('nav-open')
+    $('#menuToggle').attr({
+      'aria-expanded': navOpen ? 'true' : 'false',
+      'aria-label': navOpen ? 'Close menu' : 'Open menu',
+    })
+    if ( !navOpen ) {
       $header.removeClass('search-open')
     }
   })
@@ -26,6 +31,7 @@ jQuery($ => {
       $subMenu = $('.sub-menu', $li)
     ;
     $a.toggleClass('rotated');
+    $a.attr('aria-expanded', $a.hasClass('rotated') ? 'true' : 'false');
     $subMenu.slideToggle();
   })
   .on('click', '.toggle-search', e => {
@@ -155,6 +161,24 @@ jQuery($ => {
   onWindowScroll();
   $win.on('scroll', onWindowScroll);
 
+  // Ensure Slick arrow buttons always expose an accessible name
+  const labelSlickArrows = ($root) => {
+    $('.slick-prev', $root).each((_, btn) => {
+      if ( !$(btn).attr('aria-label') ) {
+        $(btn).attr('aria-label', 'Previous');
+      }
+    });
+    $('.slick-next', $root).each((_, btn) => {
+      if ( !$(btn).attr('aria-label') ) {
+        $(btn).attr('aria-label', 'Next');
+      }
+    });
+  };
+  $body.on('init reInit', '.slick-slider', e => {
+    labelSlickArrows($(e.currentTarget).parent());
+  });
+  labelSlickArrows($body);
+
   // footer logos carousel
   let $logosSlider = $('#logos-slider');
   if ( $logosSlider.length > 0 ) {
@@ -174,8 +198,8 @@ jQuery($ => {
         dots: false,
         arrows: false,
         appendArrows: '.logos-carousel-arrows',
-        prevArrow: '<button type="button" class="slick-prev icon-caret-left-circle"></button>',
-        nextArrow: '<button type="button" class="slick-next icon-caret-right-circle"></button>',
+        prevArrow: '<button type="button" class="slick-prev icon-caret-left-circle" aria-label="Previous partners"></button>',
+        nextArrow: '<button type="button" class="slick-next icon-caret-right-circle" aria-label="Next partners"></button>',
         responsive: [
           {
             breakpoint: 768,

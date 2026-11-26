@@ -22,7 +22,9 @@
     padding: 10px 17px;
     letter-spacing: 1.5px;
     &::placeholder {
-      color: rgba($greyish-blown, .47);
+      // Solid muted grey so placeholders meet WCAG 1.4.3 (~4.5:1)
+      color: $gray-600;
+      opacity: 1;
     }
     &.wpcf7-not-valid {
       border-color: $danger;

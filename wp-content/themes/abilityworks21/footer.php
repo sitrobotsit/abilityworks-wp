@@ -12,8 +12,25 @@
           <div class="logos-slider-wrapper">
             <div id="logos-slider" class="logos-slider">
               <?php foreach ( $logos as $logo ) : ?>
+                <?php
+                  $logo_url = !empty($logo['description']) ? $logo['description'] : '';
+                  $logo_alt = trim( (string) ( $logo['alt'] ?? '' ) );
+                  if ( $logo_alt === '' ) {
+                    $logo_alt = trim( (string) ( $logo['title'] ?? '' ) );
+                  }
+                  if ( $logo_alt === '' ) {
+                    $logo_alt = 'Client partner logo';
+                  }
+                  $logo_label = $logo_url ? $logo_alt . ' (opens in a new tab)' : $logo_alt;
+                ?>
                 <div class="item">
-                  <a href="<?php echo !empty($logo['description']) ? $logo['description'] : 'javascript:;'; ?>" target="_blank"><img src="<?php echo $logo['url']; ?>" alt="<?php echo $logo['alt']; ?>"></a>
+                  <?php if ( $logo_url ) : ?>
+                    <a href="<?php echo esc_url( $logo_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $logo_label ); ?>">
+                      <img src="<?php echo esc_url( $logo['url'] ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>">
+                    </a>
+                  <?php else : ?>
+                    <img src="<?php echo esc_url( $logo['url'] ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>">
+                  <?php endif; ?>
                 </div>
               <?php endforeach; ?>
             </div>
@@ -53,7 +70,7 @@
             'after'           => '',
             'link_before'     => '',
             'link_after'      => '',
-            'items_wrap'      => '<ul class="legal-menu" role="menu">%3$s</ul>',
+            'items_wrap'      => '<ul class="legal-menu">%3$s</ul>',
             'depth'           => 1,
           ));
         ?>

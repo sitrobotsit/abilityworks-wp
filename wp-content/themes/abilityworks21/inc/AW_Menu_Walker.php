@@ -27,7 +27,7 @@ class AW_Menu_Walker extends Walker_Nav_Menu
     $class_names = implode( ' ', apply_filters( 'nav_menu_submenu_css_class', $classes, $args, $depth ) );
     $class_names = $class_names ? ' class="' . esc_attr( $class_names ) . '"' : '';
 
-    $output .= '<a href="javascript:;" class="sub-menu-toggle"></a>';
+    $output .= '<a href="javascript:;" class="sub-menu-toggle" aria-label="Toggle submenu" aria-expanded="false"></a>';
     $output .= "{$n}{$indent}<ul$class_names>{$n}";
   }
 }
