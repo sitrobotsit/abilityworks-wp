@@ -5,6 +5,7 @@ $contact_page_url = get_field('ca_contact_page_url', 'option');
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
+	<script src="https://analytics.ahrefs.com/analytics.js" data-key="APNv1ZGyfVEbXWOAWl9r5w" async></script>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
